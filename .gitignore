@@ -1,0 +1,39 @@
+# 数据：全部由 fetch_np_data.py / resolve_np_structures.py 重新生成
+# 第三方数据不在本仓库分发（SymMap 学术免费，但不等于可转载）
+data/
+
+# 产物
+output/
+*.joblib
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 凭据（绝不能提交）
+*key*.txt
+*_key*
+.env
+.env.*
+*.key
+*.pem
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Node（bundle 测试时产生）
+node_modules/
+pnpm-lock.yaml
+
+# 备份
+*.bak
+*.bak.*
+
+# 发布前安检的本地私有黑名单（含个人敏感词，绝不入库）
+# （黑名单已移到 ~/.molchi/blocklist.txt，不再存放在仓库内）

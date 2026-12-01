@@ -1,0 +1,32 @@
+{
+  "name": "dsh-molchi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Molchi — a DSH-native molecular assessment agent for AI drug discovery.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "cordis.patch.yml",
+    "skills",
+    "docs",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "mcp",
+    "aidd",
+    "drug-discovery",
+    "natural-products",
+    "traditional-chinese-medicine",
+    "admet"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

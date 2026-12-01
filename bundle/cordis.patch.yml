@@ -1,0 +1,38 @@
+# AIDD Agent — DSH bundle patch layer
+#
+# 这是一个**纯配置型 bundle**：不提供 Host/Client 代码，
+# 只把随 DSH 安装的官方 MCP 客户端（@deepseek-ai/dsh-mcp-client）
+# 挂到本地的 aidd MCP server 上。
+#
+# 挂载后，工具以 mcp__aidd__<ToolName> 的形式出现（14 个）。
+#
+# BOOT SAFETY
+# -----------
+# `failOnStartupError: false` 是刻意的：Python 缺失、路径不对、依赖没装时，
+# 插件应当只是不可用，**不能把整个 DSH 拖到起不来**。
+# 插件永远不该有让宿主启动失败的能力。
+#
+# 下面的 command / args / cwd 是**占位符**，由 install.ps1 自动改成本机路径。
+# 手动安装时请改成你自己的：
+#   command -> python.exe 的绝对路径（Windows 写 "C:\\Python312\\python.exe"）
+#   args    -> ["<仓库目录>/server.py"]
+#   cwd     -> "<仓库目录>"
+#
+- insert:
+    - id: aidd-mcp
+      name: "@deepseek-ai/dsh-mcp-client"
+      config:
+        # 工具命名空间：mcp__aidd__assess_molecules, mcp__aidd__lookup_herb, ...
+        serverName: aidd
+        transport: stdio
+        command: "python"
+        args:
+          - "server.py"
+        cwd: "."
+        # 批量评估 1000+ 分子可能要几分钟（含 RDKit 计算）
+        toolCallTimeoutMs: 300000
+        failOnStartupError: false
+        reconnect:
+          enabled: true
+          initialDelayMs: 1000
+          maxDelayMs: 30000

@@ -1,0 +1,10 @@
+# 依赖锁定（2026-11-23 从本机实际安装版本读出，非猜测）
+# 安装：pip install -r requirements.txt
+rdkit==2026.9.1
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+requests==2.33.1
+matplotlib==3.11.2
+mcp==2.2.0
