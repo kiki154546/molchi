@@ -8,6 +8,8 @@ Molchi 咬开看看里面是什么馅。**
 
 [English](README.md) · [安装](bundle/README.zh.md) · [详细文档](docs/DETAIL.md) · [示例报告](examples/report_demo.md)
 
+![Molchi 工作流程](docs/workflow.svg)
+
 ---
 
 ## 这是什么
@@ -122,6 +124,10 @@ dsh plugin enable dsh-molchi
 
 质检是真的在干活——demo 里它抓出了被误列为红景天成分的
 **罗丹明（Rhodamine B，合成荧光染料）**，用了两个独立信号（天然产物相似度低 + 含反离子）。
+
+这是实际生成的报告：
+
+![报告预览](docs/report_preview.png)
 
 ## 架构
 

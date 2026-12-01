@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#8b949e"/>
+    </marker>
+    <style>
+      .box    { fill:#f6f8fa; stroke:#d0d7de; stroke-width:1.5; rx:10; }
+      .boxhl  { fill:#fff8f0; stroke:#e8a87c; stroke-width:1.5; rx:10; }
+      .t      { font-size:14px; font-weight:600; fill:#1f2328; }
+      .s      { font-size:11.5px; fill:#57606a; }
+      .lbl    { font-size:11px; fill:#8b949e; }
+      .line   { stroke:#8b949e; stroke-width:1.5; marker-end:url(#arrow); fill:none; }
+    </style>
+  </defs>
+
+  <!-- step 1 -->
+  <rect class="box" x="16" y="70" width="152" height="96"/>
+  <text class="t" x="92" y="98" text-anchor="middle">Researcher</text>
+  <text class="s" x="92" y="118" text-anchor="middle">「这味药里的成分</text>
+  <text class="s" x="92" y="134" text-anchor="middle">能不能做成药？」</text>
+  <text class="lbl" x="92" y="154" text-anchor="middle">natural language</text>
+
+  <!-- step 2 -->
+  <rect class="box" x="200" y="70" width="152" height="96"/>
+  <text class="t" x="276" y="98" text-anchor="middle">DSH Skill</text>
+  <text class="s" x="276" y="118" text-anchor="middle">four iron rules</text>
+  <text class="s" x="276" y="134" text-anchor="middle">loads the workflow</text>
+  <text class="lbl" x="276" y="154" text-anchor="middle">molchi / natural-products</text>
+
+  <!-- step 3 -->
+  <rect class="boxhl" x="384" y="40" width="200" height="156"/>
+  <text class="t" x="484" y="66" text-anchor="middle">MCP server</text>
+  <text class="s" x="484" y="86" text-anchor="middle">14 tools</text>
+  <text class="s" x="484" y="108" text-anchor="middle">identity · ADMET · routes</text>
+  <text class="s" x="484" y="124" text-anchor="middle">hard limits · capability</text>
+  <text class="s" x="484" y="140" text-anchor="middle">market · NP space</text>
+  <text class="lbl" x="484" y="166" text-anchor="middle">api.github.com / stdio</text>
+  <text class="lbl" x="484" y="182" text-anchor="middle">mcp__molchi__*</text>
+
+  <!-- step 4 -->
+  <rect class="box" x="616" y="70" width="150" height="96"/>
+  <text class="t" x="691" y="98" text-anchor="middle">Report</text>
+  <text class="s" x="691" y="118" text-anchor="middle">labels, not verdicts</text>
+  <text class="s" x="691" y="134" text-anchor="middle">every number traceable</text>
+  <text class="lbl" x="691" y="154" text-anchor="middle">+ limitations section</text>
+
+  <!-- outputs -->
+  <text class="lbl" x="691" y="192" text-anchor="middle">what it cannot tell you</text>
+
+  <!-- arrows -->
+  <line class="line" x1="168" y1="118" x2="196" y2="118"/>
+  <line class="line" x1="352" y1="118" x2="380" y2="118"/>
+  <line class="line" x1="584" y1="118" x2="612" y2="118"/>
+
+  <!-- bottom note -->
+  <text class="lbl" x="440" y="262" text-anchor="middle">No third-party data redistributed · python fetch_np_data.py downloads SymMap locally</text>
+  <text class="lbl" x="440" y="282" text-anchor="middle">python run_all.py verifies the environment and the published numbers</text>
+</svg>

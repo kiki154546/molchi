@@ -9,6 +9,8 @@ system cannot tell you.
 
 [中文](README.zh.md) · [Install](bundle/README.md) · [Details](docs/DETAIL.md) · [Example report](examples/report_demo.md)
 
+![How Molchi works](docs/workflow.svg)
+
 ---
 
 ## What it is
@@ -132,6 +134,10 @@ there is more trustworthy elsewhere.
 The screener does real work — in the demo it caught **rhodamine (Rhodamine B, a synthetic dye)**
 mis-listed as a Rhodiola constituent, using two independent signals (low natural-product
 similarity + counter-ion detected).
+
+Here is the actual generated report:
+
+![Report preview](docs/report_preview.png)
 
 ## Architecture
 
