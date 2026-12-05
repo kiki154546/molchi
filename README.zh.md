@@ -160,6 +160,8 @@ DSH (DeepSeek Harness)
 早期但诚实。评估管线可用且经过真实数据校准；DSH 插件能装，14 个工具都能注册。
 缺的是：真实用户、湿实验验证、对接、生成。
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/kiki154546/molchi)](https://m8ven.ai/mcp/kiki154546/molchi?s=readme)
+
 ## 许可
 
 代码 MIT。数据版权归各数据源，见 [LICENSE](LICENSE)。

@@ -171,6 +171,8 @@ Early but honest. The assessment pipeline works and is calibrated against real d
 plugin installs and registers all 14 tools. Missing: real users, wet-lab validation, docking,
 generation.
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/kiki154546/molchi)](https://m8ven.ai/mcp/kiki154546/molchi?s=readme)
+
 ## License
 
 Code: MIT. Data: belongs to its sources — see [LICENSE](LICENSE).

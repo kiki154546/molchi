@@ -57,6 +57,28 @@ OUT_DIR = BASE_DIR / "output"
 for _d in (DATA_DIR, OUT_DIR):
     _d.mkdir(parents=True, exist_ok=True)
 
+# ---------------------------------------------------------------------------
+# MCP 工具标注（ToolAnnotations）
+# ---------------------------------------------------------------------------
+# 为什么要有：宿主（如 DSH）在调用工具前，需要知道它会不会改东西、会不会联网，
+# 才能决定是否提醒用户。没有标注时，宿主只能当所有工具都是"可能有副作用"。
+#
+# 标注原则是**如实**：
+#   READ        只计算/查本地数据，不写任何文件
+#   WRITE_LOCAL 会写 CSV 到 output/（不改用户其它数据，可重复执行）
+#   NET         会访问外部网络（ChEMBL 等），结果可能随外部变化
+from mcp.types import ToolAnnotations as _ToolAnnotations
+
+_ANN_READ = _ToolAnnotations(
+    read_only_hint=True, destructive_hint=False,
+    idempotent_hint=True, open_world_hint=False)
+_ANN_WRITE_LOCAL = _ToolAnnotations(
+    read_only_hint=False, destructive_hint=False,
+    idempotent_hint=True, open_world_hint=False)
+_ANN_NET = _ToolAnnotations(
+    read_only_hint=True, destructive_hint=False,
+    idempotent_hint=False, open_world_hint=True)
+
 mcp = MCPServer("aidd")
 
 
@@ -298,7 +320,7 @@ def _heuristic_tags(props: dict[str, float], mol: Chem.Mol) -> list[str]:
 # MCP 工具
 # ----------------------------------------------------------------------------
 
-@mcp.tool()
+@mcp.tool(annotations=_ANN_READ)
 def self_check() -> str:
     """
     环境自检。返回 RDKit / Python 版本、可用工具列表、数据目录。
@@ -339,7 +361,7 @@ def self_check() -> str:
     )
 
 
-@mcp.tool()
+@mcp.tool(annotations=_ANN_READ)
 def standardize_molecules(
     smiles: str = "",
     input_file: str = "",
@@ -421,7 +443,7 @@ def standardize_molecules(
         return _err(tool, f"{type(e).__name__}: {e}")
 
 
-@mcp.tool()
+@mcp.tool(annotations=_ANN_READ)
 def filter_pains(smiles: str = "", input_file: str = "") -> str:
     """
     PAINS 过滤（Pan-Assay Interference Compounds）。
@@ -474,7 +496,7 @@ def filter_pains(smiles: str = "", input_file: str = "") -> str:
         return _err(tool, f"{type(e).__name__}: {e}")
 
 
-@mcp.tool()
+@mcp.tool(annotations=_ANN_READ)
 def check_druglike(smiles: str = "", input_file: str = "") -> str:
     """
     类药性硬阈值检查（Lipinski 五规则 + Veber 规则的组合）。
@@ -529,7 +551,7 @@ def check_druglike(smiles: str = "", input_file: str = "") -> str:
         return _err(tool, f"{type(e).__name__}: {e}")
 
 
-@mcp.tool()
+@mcp.tool(annotations=_ANN_WRITE_LOCAL)
 def calc_descriptors(smiles: str = "", input_file: str = "", write_output: bool = False) -> str:
     """
     计算基础描述符（全部来自 RDKit 官方实现）。
@@ -580,7 +602,7 @@ def calc_descriptors(smiles: str = "", input_file: str = "", write_output: bool 
         return _err(tool, f"{type(e).__name__}: {e}")
 
 
-@mcp.tool()
+@mcp.tool(annotations=_ANN_READ)
 def predict_admet(smiles: str = "", input_file: str = "", full: bool = False) -> str:
     """
     完整 ADMET 规则评估，覆盖吸收 / 分布 / 代谢 / 毒性四个维度。
@@ -662,7 +684,7 @@ def predict_admet(smiles: str = "", input_file: str = "", full: bool = False) ->
         return _err(tool, f"{type(e).__name__}: {e}")
 
 
-@mcp.tool()
+@mcp.tool(annotations=_ANN_NET)
 def check_availability(
     smiles: str = "",
     input_file: str = "",
@@ -860,7 +882,7 @@ def check_availability(
         return _err(tool, f"{type(e).__name__}: {e}")
 
 
-@mcp.tool()
+@mcp.tool(annotations=_ANN_READ)
 def position_vs_market(smiles: str = "", input_file: str = "", frame: str = "all") -> str:
     """
     把分子放到「已上市药」的真实分布里，看它处在什么位置。
@@ -999,7 +1021,7 @@ def _load_activity(target: str):
     return _ACT_CACHE[target]
 
 
-@mcp.tool()
+@mcp.tool(annotations=_ANN_READ)
 def predict_activity(smiles: str = "", input_file: str = "", target: str = "phd2") -> str:
     """
     靶点特异的**活性预测**（回归，不是分类）。
@@ -1083,7 +1105,7 @@ def predict_activity(smiles: str = "", input_file: str = "", target: str = "phd2
             "metrics": meta["metrics"],
             "conformal": meta.get("conformal"),
             "applicability_domain": meta.get("applicability_domain"),
-            "n_train": meta["n_train"],
+            "n_train": meta.get("n_fit") or meta.get("n_train") or meta.get("n"),
             "results": out,
             "note": ("活性是回归预测。interval 为 conformal 区间，但**在骨架切分下实测覆盖率"
                      "低于名义值**（目标 90%，实测 85.4%），因为可交换假设被骨架漂移破坏；"
@@ -1101,7 +1123,7 @@ def predict_activity(smiles: str = "", input_file: str = "", target: str = "phd2
 #   天然药物研究者先要知道"这味药里有什么"，再问"这些成分能不能成药"。
 # 数据来自 SymMap 2.0（703 味中药、9919 个有结构的成分，学术免费）。
 
-@mcp.tool()
+@mcp.tool(annotations=_ANN_READ)
 def lookup_herb(name: str = "") -> str:
     """
     按名称查中药（SymMap 2.0，703 味）。
@@ -1128,7 +1150,7 @@ def lookup_herb(name: str = "") -> str:
         return _err(tool, f"{type(e).__name__}: {e}")
 
 
-@mcp.tool()
+@mcp.tool(annotations=_ANN_READ)
 def natural_product_context(smiles: str = "", input_file: str = "") -> str:
     """
     把分子放到**天然产物化学空间**里定位（9919 个已知天然产物结构）。
@@ -1267,7 +1289,7 @@ def _capability(mol: Chem.Mol, props: dict[str, float]) -> dict[str, Any]:
     }
 
 
-@mcp.tool()
+@mcp.tool(annotations=_ANN_READ)
 def assess_capability(smiles: str = "", input_file: str = "") -> str:
     """
     企业能力 / 工艺门槛评估。
@@ -1319,7 +1341,7 @@ def assess_capability(smiles: str = "", input_file: str = "") -> str:
         return _err(tool, f"{type(e).__name__}: {e}")
 
 
-@mcp.tool()
+@mcp.tool(annotations=_ANN_READ)
 def assess_for_route(
     smiles: str = "",
     input_file: str = "",
@@ -1393,7 +1415,7 @@ def assess_for_route(
         return _err(tool, f"{type(e).__name__}: {e}")
 
 
-@mcp.tool()
+@mcp.tool(annotations=_ANN_WRITE_LOCAL)
 def assess_molecules(
     smiles: str = "",
     input_file: str = "",
